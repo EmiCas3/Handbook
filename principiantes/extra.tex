@@ -1,0 +1,78 @@
+% =============================================================
+%  extra.tex - agregados del handbook de principiantes
+%  Se carga DESPUÉS de ../style.tex: las cajas de código son las
+%  mismas de Felipe (\codeInput), solo se agrega Python.
+% =============================================================
+
+% Acentos y signos en código
+\lstdefinestyle{acentos}{
+  literate =
+    {á}{{\'{a}}}1 {é}{{\'{e}}}1 {í}{{\'{i}}}1 {ó}{{\'{o}}}1 {ú}{{\'{u}}}1
+    {Á}{{\'{A}}}1 {É}{{\'{E}}}1 {Í}{{\'{I}}}1 {Ó}{{\'{O}}}1 {Ú}{{\'{U}}}1
+    {ñ}{{\~{n}}}1 {Ñ}{{\~{N}}}1 {ü}{{\"{u}}}1
+    {¿}{{?`}}1 {¡}{{!`}}1 {→}{{$\rightarrow$}}2,
+}
+
+\lstdefinestyle{cppbeg}{style=cppstyle, style=acentos}
+
+\lstdefinestyle{pybeg}{
+  style=cppstyle, language=Python, style=acentos,
+  morekeywords={True,False,None,match,case,print,input,int,float,str,len,
+                range,list,map,sorted,abs,min,max,sum,round},
+}
+
+\lstdefinestyle{textobeg}{
+  basicstyle=\ttfamily\small\color{codebody}, columns=fixed,
+  keepspaces=true, breaklines=true, showstringspaces=false, numbers=none,
+  aboveskip=0pt, belowskip=0pt, style=acentos,
+}
+
+% Misma caja que \codeInput de style.tex, con el estilo como parámetro y
+% una etiqueta discreta (C++, Python, Entrada, Salida) en la esquina.
+% #1 = opciones extra de tcolorbox (opcional)
+\newcommand{\cajaFelipe}[4][]{%
+  \tcbinputlisting{
+    enhanced, listing only,
+    listing options = {style=#2},
+    colback  = activebg,
+    colframe = activeborder,
+    arc      = 3pt,
+    boxrule  = 0.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=8pt,
+    breakable,
+    overlay unbroken and first = {\node[anchor=north east, inner sep=3pt,
+      font=\sffamily\bfseries\footnotesize, text=black!45] at (frame.north east) {#3};},
+    listing file = {#4},
+    #1
+  }%
+}
+
+\newcommand{\codigoCpp}[1]{\cajaFelipe{cppbeg}{C++}{#1}}
+\newcommand{\codigoPy}[1]{\cajaFelipe{pybeg}{Python}{#1}}
+\newcommand{\textoInput}[1]{\cajaFelipe{textobeg}{}{#1}}
+\newcommand{\entradaInput}[1]{\cajaFelipe{textobeg}{Entrada}{#1}}
+\newcommand{\salidaInput}[1]{\cajaFelipe{textobeg}{Salida}{#1}}
+
+% Dos cajas lado a lado (código corto de C++ y Python, o entrada y salida)
+\newcommand{\ladoAlado}[4]{% estilo1, etiqueta1, estilo2, etiqueta2 -> usar con \archivos
+  \def\estiloA{#1}\def\etiquetaA{#2}\def\estiloB{#3}\def\etiquetaB{#4}\ladoAladoArchivos}
+\newcommand{\ladoAladoArchivos}[2]{%
+  \par\noindent
+  \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}\cajaFelipe[unbreakable, after skip=0pt]{\estiloA}{\etiquetaA}{#1}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}\cajaFelipe[unbreakable, after skip=0pt]{\estiloB}{\etiquetaB}{#2}\end{minipage}%
+  \par\vspace{8pt}}
+
+\newcommand{\entradaSalida}[2]{\ladoAlado{textobeg}{Entrada}{textobeg}{Salida}{#1}{#2}}
+\newcommand{\cppPy}[2]{\ladoAlado{cppbeg}{C++}{pybeg}{Python}{#1}{#2}}
+\newcommand{\cppCpp}[2]{\ladoAlado{cppbeg}{C++}{cppbeg}{C++}{#1}{#2}}
+
+% Caracteres Unicode que pueden aparecer en el texto
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+
+\hypersetup{
+  pdftitle  = {Handbook de Fundamentos de Programacion Competitiva},
+  pdfauthor = {Emiliano Castanos - CPU UPAEP},
+}

@@ -29,7 +29,7 @@ _pandoc:
 > @mkdir -p _tex
 > @: > .inputs.tex
 
-> @find . -name "*.md" -not -path "./_tex/*" | sort | while IFS= read -r f; do \
+> @find . -name "*.md" -not -path "./_tex/*" -not -path "./principiantes/*" | sort | while IFS= read -r f; do \
       rel="$${f#./}"; \
       dir=$$(dirname "$$rel"); \
       base=$$(basename "$$rel" .md); \

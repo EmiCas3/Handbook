@@ -1,0 +1,63 @@
+\documentclass{article}
+
+\providecommand{\THEME}{ide}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=1.8cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Mismo estilo visual que el handbook principal
+\input{../style.tex}
+\input{extra.tex}
+\usepackage{multicol}
+\usepackage{needspace}
+
+\title{\textbf{Handbook de Fundamentos de\\Programación Competitiva}\\[6pt]
+  \large Ejemplos en C++ y Python}
+\author{Emiliano Castaños \\ \small CPU - Competitive Programming UPAEP \\[4pt]
+  \small Basado en el \emph{Competitive Programming Handbook} del Ing. Felipe Rafael Focil Mendoza}
+\date{Versión 1.0 \\[4pt] Diciembre 2026}
+
+% Compatibilidad con pandoc
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+
+\renewcommand{\contentsname}{Índice}
+\setcounter{tocdepth}{2}   % índice: temas y sus secciones
+
+% Índice más ligero: temas en negritas, secciones en letra chica sin puntos
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small\color{black!60}}
+\renewcommand{\cftsubsecleader}{\hfill}
+\setlength{\cftbeforesecskip}{12pt}
+\setlength{\cftbeforesubsecskip}{2.5pt}
+\renewcommand{\cftsecafterpnum}{\par\nopagebreak}  % el tema no se separa de sus secciones
+\setlength{\emergencystretch}{3em}  % evita que el código en línea se salga del margen
+
+\begin{document}
+
+\maketitle
+\clearpage
+% Índice en dos columnas: se llena primero la izquierda hasta abajo y luego
+% la derecha; con separación y una línea tenue para no confundir los números.
+\setlength{\columnsep}{2.8em}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\columnseprulecolor}{\color{black!20}}
+\begin{multicols*}{2}
+\tableofcontents
+\end{multicols*}
+\clearpage
+
+% Entre temas (lo escribe el Makefile): el tema siguiente empieza en la misma
+% página si queda espacio; si queda poco, pasa a la siguiente.
+\newcommand{\nuevoTema}{\par\Needspace{0.3\textheight}\vspace{1.5em}}
+
+% Lo genera el Makefile a partir de los .md numerados
+\input{.inputs.tex}
+
+\end{document}
